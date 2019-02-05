@@ -1,1 +1,1 @@
-Welcome to the python-keylime wiki!
+python-keylime wiki
