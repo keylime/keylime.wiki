@@ -4,4 +4,4 @@ Welcome to the python-keylime wiki!
 
 * [Handy Docker Environment for Local testing Development](https://github.com/keylime/python-keylime/wiki/Handy-Docker-Environment-for-Local-testing-Development)
 
-* [IMA Setup on Fedora 29](https://github.com/keylime/python-keylime/wiki/Using-a-Fedora-29-IMA-Kernel-for-the-Keylime-IMA-demo.)
+* [IMA Kernel Setup on Fedora 29](https://github.com/keylime/python-keylime/wiki/Using-a-Fedora-29-IMA-Kernel-for-the-Keylime-IMA-demo.)
