@@ -6,4 +6,4 @@ Welcome to the python-keylime wiki!
 
 * [IMA Kernel Setup on Fedora 29](https://github.com/keylime/python-keylime/wiki/Using-a-Fedora-29-IMA-Kernel-for-the-Keylime-IMA-demo.)
 
-* IMA Demo set up steps
+* [IMA Demo set up steps]
