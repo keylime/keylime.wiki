@@ -12,7 +12,13 @@ As kick example, on Fedora 29:
 
 Note: login and out of your shell, if you want to run docker as `$USER`
 
-I will update with podman, once I find out why its failing with the hub.docker.io (used by our CI)
+You can now run the following script:
+
+https://github.com/keylime/python-keylime/blob/master/.ci/run_local.sh
+
+ToDo: 
+* update with podman, once I find out why its failing with the hub.docker.io (used by our CI)
+* drop into a shell after running (helpful for debugging).
 
 
 
