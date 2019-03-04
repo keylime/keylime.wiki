@@ -167,14 +167,3 @@ Start the cloud node, verifier and registrar and then perform:
 
     keylime_tenant -v 127.0.0.1 -t 127.0.0.1 -f /root/exclude.txt --uuid D432FBB3-D2F1-4A97-9EF7-75BD81C00000 --whitelist /root/python-keylime/keylime/whitelist.sh --exclude /root/exclude.txt
 
----
-
-# How to trigger integrity failure
-
-# Links
-
----
-
-[config_ima kernel build script](https://www.notion.so/6414be16df4941689dcb7011f9dcd36f)
-
-[complete script](https://www.notion.so/9fb9495139394d88aef9e82620f19745)
