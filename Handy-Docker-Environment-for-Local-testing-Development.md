@@ -2,7 +2,7 @@ The following is a guide to mounting your local repository as a Docker volume an
 
 This requires a working installation of Docker. See your distributions guide on how to set that up. 
 
-As kick example, on Fedora 29:
+As an example, on Fedora 29:
 
     sudo dnf -y install dnf-plugins-core
     sudo dnf install docker-ce docker-ce-cli containerd.io
