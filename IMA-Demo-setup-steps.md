@@ -109,3 +109,25 @@ Start the cloud node, verifier and registrar and then perform:
 
     keylime_tenant -v 127.0.0.1 -t 127.0.0.1 -f /root/exclude.txt --uuid D432FBB3-D2F1-4A97-9EF7-75BD81C00000 --whitelist /root/python-keylime/keylime/whitelist.sh --exclude /root/exclude.txt
 
+If you need to delete the node (to clear a failure):
+
+    keylime_tenant -t 127.0.0.1 -u D432FBB3-D2F1-4A97-9EF7-75BD81C00000 -c delete
+
+# File not found
+
+    1551283456.39 - keylime.ima - WARNING - File not found in whitelist: /usr/bin/tmate
+    1551283456.39 - keylime.ima - WARNING - File not found in whitelist: /usr/lib64/libmsgpackc.so.2.0.0
+
+Just add them to the exclude.txt
+
+`cat exclude.txt 
+/etc/udev/rules.d/70-luks.rules
+/dracut-state.sh
+/usr/lib/dracut/hooks/initqueue/finished/*
+/sysroot/etc/fstab
+/usr/local/bin/tpm_with_ima.sh
+/usr/local/bin/tpm_serverd
+/usr/bin/tmate
+/usr/lib64/libmsgpackc.so.2.0.0`
+
+Delete the node, and resend the whitelist and new exclude.txt
