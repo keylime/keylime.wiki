@@ -6,69 +6,13 @@
 
 Based on a Fedora 29 Virtual Machine.
 
----
+## Configure grub
 
-## Compile Kernel
-
-    fedpkg co -a kernel
-    
-    cd kernel
-    
-    git checkout -b ima_kernel origin/f28
-    
-    dnf builddep kernel.spec
-    
-    vi kernel.spec
-    %define buildid .ima_kernel
-    
-    cat kernel-local 
-    # This file is intentionally left empty in the stock kernel. Its a nicety
-    # added for those wanting to do custom rebuilds with altered config opts.
-    CONFIG_IMA=y
-    CONFIG_IMA_MEASURE_PCR_IDX=10
-    CONFIG_IMA_LSM_RULES=y
-    CONFIG_IMA_NG_TEMPLATE=y
-    CONFIG_IMA_DEFAULT_TEMPLATE="ima-ng"
-    CONFIG_IMA_DEFAULT_HASH_SHA1=y
-    CONFIG_IMA_DEFAULT_HASH="sha1"
-    CONFIG_IMA_WRITE_POLICY=y
-    CONFIG_IMA_READ_POLICY=y
-    CONFIG_IMA_KEYRINGS_PERMIT_SIGNED_BY_BUILTIN_OR_SECONDARY=y
-    
-    fedpkg srpm
-    
-    ./scripts/fast-build.sh x86_64 kernel-4.15.3-300.my_kernel.fc27.src.rpm
-    
-    cd /root/rpmbuild/RPMS/x86_64
-    
-    dnf update kernel*.rpm
-    
-    reboot
-    
     grubby --default-kernel
-    /boot/vmlinuz-4.19.15-200.ima_kernel.fc28.x86_64
+    /boot/vmlinuz-4.18.16-300.fc29.x86_64
     
-    grubby --args="rootflags=i_version dolvm ima_tcb ima_appraise=fix ima_appraise_tcb" --update-kernel /boot/vmlinuz-4.19.15-200.ima_kernel.fc28.x86_64
+    grubby --args="rootflags=i_version ima_tcb" --update-kernel /boot/vmlinuz-4.18.16-300.fc29.x86_64
     
-    grubby --info /boot/vmlinuz-4.19.15-200.ima_kernel.fc28.x86_64
-    index=0
-    kernel=/boot/vmlinuz-4.19.15-200.ima_kernel.fc28.x86_64
-    args="ro no_timer_check console=tty1 console=ttyS0,115200n8 net.ifnames=0 biosdevname=0 LANG=en_US.UTF-8 rootflags=i_version ima_tcb dolvm ima_appraise=fix ima_appraise_tcb"
-    root=UUID=9804bde3-6886-44b3-b186-08cea532bbed
-    initrd=/boot/initramfs-4.19.15-200.ima_kernel.fc28.x86_64.img
-    title=Fedora (4.19.15-200.ima_kernel.fc28.x86_64) 28 (Cloud Edition)
-    
-    cat /etc/fstab # add defaults
-    
-    #
-    # /etc/fstab
-    # Created by anaconda on Wed Apr 25 06:09:58 2018
-    #
-    # Accessible filesystems, by reference, are maintained under '/dev/disk'
-    # See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info
-    #
-    UUID=9804bde3-6886-44b3-b186-08cea532bbed /                       ext4    defaults,iversion        1 1
-
 Now reboot the machine and ensure that `/sys/kernel/security/ima/ascii_runtime_measurements` is populated
 
     [root@localhost ~]# head /sys/kernel/security/ima/ascii_runtime_measurements
@@ -160,8 +104,6 @@ Check the service works ok and is building a hash list
 Change `require_ek_cert` to `False` in `/etc/keylime.conf` 
 
 Start the cloud node, verifier and registrar and then perform:
-
-    keylime_tenant -v 127.0.0.1 -t 127.0.0.1 -f /root/exclude.txt --uuid D432FBB3-D2F1-4A97-9EF7-75BD81C00000 --whitelist /root/python-keylime/keylime/whitelist.sh --exclude /root/exclude.txt
 
 # How to upload whitelist
 
