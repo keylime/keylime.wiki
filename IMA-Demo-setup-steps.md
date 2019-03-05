@@ -81,7 +81,7 @@ Start the service
 
 Check the service works ok and is building a hash list
 
-    [root@localhost ~]# systemctl status tpm_emulator.service
+    [root@localhost ~]# watch -n 2 systemctl status tpm_emulator.service
     ● tpm_emulator.service
        Loaded: loaded (/etc/systemd/system/tpm_emulator.service; enabled; vendor preset: disabled)
        Active: active (running) since Thu 2019-01-17 14:27:34 UTC; 9min ago
