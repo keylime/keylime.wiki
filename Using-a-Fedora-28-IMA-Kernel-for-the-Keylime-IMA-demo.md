@@ -1,4 +1,4 @@
-Note: No longer needed for F29 and greater
+Note: No longer needed for F29 and greater. Instead go to [IMA Setup steps](https://github.com/keylime/python-keylime/wiki/IMA-Demo-setup-steps)
 
 The following guide outlines the steps required to compiled a Fedora 28 Kernel with IMA active. 
 
