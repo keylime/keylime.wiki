@@ -1,3 +1,5 @@
+Note: No longer needed for F29 and greater
+
 The following guide outlines the steps required to compiled a Fedora 28 Kernel with IMA active. 
 
 The `root` account is used for simplicity. 
