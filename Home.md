@@ -6,4 +6,4 @@ Welcome to the python-keylime wiki!
 
 * [IMA Setup steps](https://github.com/keylime/python-keylime/wiki/IMA-Demo-setup-steps)
 
-* [Human Friendly Logging date format]
+* [Human Friendly Logging date format](https://github.com/keylime/python-keylime/wiki/Human-friendly-logging-date-format)
