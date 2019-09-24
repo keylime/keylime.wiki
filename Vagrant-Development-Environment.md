@@ -2,7 +2,7 @@ Vagrant is of course required, so grab the relevant version from https://www.vag
 
 Fork the keylime repository and then clone this and the ansible-keylime-tpm-emulator repo to your local machine
 
-![](https://i.imgur.com/HNhFL6x.png)
+![](https://i.imgur.com/2tPkVXk.png)
 
     git clone git@github.com:keylime/keylime.git
     git clone git@github.com:<your_github_username>/ansible-keylime-tpm-emulator.git
