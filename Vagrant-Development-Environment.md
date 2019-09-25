@@ -82,7 +82,9 @@ Run the following to test the TPM is set up correctly:
 Start the verifier, registrar and agent:
 
 `keylime_verfifer`
+
 `keylime_registrar`
+
 `keylime_agent`
 
 
