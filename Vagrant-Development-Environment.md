@@ -4,8 +4,8 @@ Fork the [keylime repository](https://github.com/keylime/keylime/) and clone it 
 
 ![](https://i.imgur.com/2tPkVXk.png)
 
-    git clone git@github.com:keylime/keylime.git
-    git clone git@github.com:<your_github_username>/ansible-keylime-tpm-emulator.git
+    git clone git@github.com:<your_github_username>/keylime.git
+    git clone git@github.com:keylime/ansible-keylime-tpm-emulator.git
 
 Change into the new repository:
 
