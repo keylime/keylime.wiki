@@ -18,7 +18,7 @@ Set up git:
 
 Set up upstream origin
 
-git remote add upstream git://github.com/keylime/keylime.git
+    git remote add upstream git://github.com/keylime/keylime.git
 
 Now change into the ansible role
 
@@ -48,18 +48,20 @@ Vagrant.configure("2") do |config|
 end
 ```
 
-Note: Should you wish, you can increase memory / cpus or add port forwarding should you wish to.
+If you have not already guessed it, `/home/luke/repos/keylime` would be the location of where you cloned the fork of keylime you made earlier. 
 
-Now run the following command to implement the new Vagrant configuration changes
+Note: Should you wish you can also increase memory / cpus or add port forwarding should you wish to.
+
+Run the following command to implement the new Vagrant configuration changes
 
     vagrant reload
 
-So let's recap.
+So let's recap what we have done
 
-We have installed Vagrant
-We made a fork of the keylime repository and then cloned this repository and ansible-keylime-tpm-emulator to our local machine.
-We then called `vagrant up` to bring up a Virtual Machine and provision the ansible role.
-We made changed to our `Vagrantfile` to mount the local keylime repository on our machine, into `/root/keylime-dev` within the Virtual Machine and we called `vagrant reload`
+* We have installed Vagrant
+* We made a fork of the keylime repository and then cloned this repository and ansible-keylime-tpm-emulator to our local machine.
+* We then called `vagrant up` to bring up a Virtual Machine and provision the ansible role.
+* We made changed to our `Vagrantfile` to mount the local keylime repository on our machine, into `/root/keylime-dev` within the Virtual Machine and we called `vagrant reload`
 
 At this point, we now have a VM installed with all the needed dependencies.
 
