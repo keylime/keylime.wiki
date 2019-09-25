@@ -108,12 +108,31 @@ Start the verifier, registrar and agent:
 
 `keylime_agent`
 
+Note: Its best to run each of the above in a different terminal (so three terminals).
+
 Alternatively if you have code changes you want to try (staged in your local forked repository), build a new version of keylime:
 
     python3 setup.py install
 
 And then run the same keylime services again as above.
 
+## Running IMA
+
+Now you have your new shiny Keylime running, you want to see it working. If so the [following will be a good intro to Keylime](https://keylime-docs.readthedocs.io/en/latest/user_guide/runtime_ima.html). One change to the procedure outlined in the Docs. You will need to run an [ima_stub_service](https://github.com/keylime/keylime/tree/master/ima_stub_service). The reason for this is because we have a software TPM emulator. Unlike a hardware TPM , as software TPM is not available in early boot, so the IMA sub system does not see a TPM device to extend its measurements into. The `ima_stub_service` replicates this functionality for us.
+
+    cd keylime/ima_stub_service
+
+    installer.sh
+
+    systemctl enable tpm_emulator.service
+
+    systemctl status tpm_emulator.service
+
+An example of what you should see when running the `status` command above
+
+![](https://i.imgur.com/WxxHvQr.png)
+
+You can now provision your `whitelist.txt` and see IMA running.
 
 
 
