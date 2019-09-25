@@ -1,4 +1,18 @@
+The following guide will set up a Vagrant VM based Development Environment. It will also guide you into using the Keylime Ansible role that will install Keylime along with a TPM Software Emulator. 
+
+## Get Vagrant
+
 Vagrant is of course required, so grab the relevant version from https://www.vagrantup.com/downloads.html
+
+You will also need a provider here. Windows and MacOS users are likely going to find it easier to use VirtualBox:
+
+https://www.virtualbox.org/wiki/Downloads
+
+Linux users can also use libvirt, this requires a bit more set up (KVM/QEMU etc) and the approaches are different based on which Distribution you use. 
+
+https://developer.fedoraproject.org/tools/vagrant/vagrant-libvirt.html
+
+## Set up repositories and get the ansible role
 
 Fork the [keylime repository](https://github.com/keylime/keylime/) and clone it and then grab the [ansible-keylime-tpm-emulator](https://github.com/keylime/ansible-keylime-tpm-emulator) repository to your local machine.
 
@@ -23,10 +37,16 @@ Set up upstream origin
 Now change into the ansible role
 
     cd ../ansible-keylime-tpm-emulator
-    
+
+## Run `vagrant up`
+
 Run Vagrant with ansible provision flag:
 
     vagrant up --provision
+
+* Note, you might need to pass a provider flag (with either virtualbox or libvirt):
+
+    vagrant up --provision --provider libvirt
 
 Wait until the machine is provisioned with no failures during this process.
 
