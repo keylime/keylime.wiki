@@ -75,36 +75,15 @@ Change to root user:
 
     sudo su -
 
-Start the TPM
-```
-chmod +x /root/keylime/swtpm2_scripts/init_tpm_server
-chmod +x /root/keylime/swtpm2_scripts/tpm_serverd
-install -c /root/keylime/swtpm2_scripts/tpm_serverd /usr/local/bin/tpm_serverd
-install -c /root/keylime/swtpm2_scripts/init_tpm_server /usr/local/bin/init_tpm_server
-/usr/local/bin/tpm_serverd
-
-export TPM2TOOLS_TCTI="tabrmd:bus_name=com.intel.tss2.Tabrmd"
-pkill -HUP dbus-daemon
-
-sed -i 's/.*ExecStart.*/ExecStart=\/usr\/sbin\/tpm2-abrmd --tcti=mssim/' /usr/lib/systemd/system/tpm2-abrmd.service
-systemctl daemon-reload
-systemctl enable tpm2-abrmd
-systemctl start tpm2-abrmd
-```
-
 Run the following to test the TPM is set up correctly:
 
-tpm2_getrandom 8
+    tpm2_getrandom 8
 
 Start the verifier, registrar and agent:
 
 `keylime_verfifer`
 `keylime_registrar`
 `keylime_agent`
-
-
-PENDING>......................
-
 
 
 
