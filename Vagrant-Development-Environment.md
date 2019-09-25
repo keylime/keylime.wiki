@@ -67,8 +67,9 @@ Vagrant.configure("2") do |config|
    end
 end
 ```
+## Working with a local repository 
 
-If you have not already guessed it, `/home/luke/repos/keylime` would be the location of where you cloned the fork of keylime you made earlier. 
+If you have not already guessed it, `/home/luke/repos/keylime` would be the location of where you cloned the fork of keylime you made earlier. This is where you [will work on code and make pull requests](https://github.com/keylime/keylime/blob/master/CONTRIBUTORS.md)
 
 Note: Should you wish you can also increase memory / cpus or add port forwarding should you wish to.
 
