@@ -87,8 +87,11 @@ Start the verifier, registrar and agent:
 
 `keylime_agent`
 
+Alternatively if you have code changes you want to try (staged in your local forked repository), build a new version of keylime:
 
+    python3 setup.py install
 
+And then run the same keylime services again as above.
 
 
 
