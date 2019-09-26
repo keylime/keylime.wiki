@@ -12,6 +12,14 @@ Linux users can also use libvirt, this requires a bit more set up (KVM/QEMU etc)
 
 https://developer.fedoraproject.org/tools/vagrant/vagrant-libvirt.html
 
+You will also need a Vagrant plugin to sync your local folder into the VM. You can install `sshfs` by running:
+
+    vagrant plugin install vagrant-sshfs
+
+Another option is to use NFS 
+
+https://www.vagrantup.com/docs/synced-folders/nfs.html
+
 ## Set up repositories and get the ansible role
 
 Fork the [keylime repository](https://github.com/keylime/keylime/) and clone it and then grab the [ansible-keylime-tpm-emulator](https://github.com/keylime/ansible-keylime-tpm-emulator) repository to your local machine.
@@ -67,6 +75,13 @@ Vagrant.configure("2") do |config|
    end
 end
 ```
+
+And then run
+
+    vagrant reload
+
+To refresh the changes.
+
 ## Working with a local repository 
 
 If you have not already guessed it, `/home/luke/repos/keylime` would be the location of where you cloned the fork of keylime you made earlier. This is where you [will work on code and make pull requests](https://github.com/keylime/keylime/blob/master/CONTRIBUTORS.md)
