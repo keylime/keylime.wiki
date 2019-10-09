@@ -2,7 +2,7 @@ Welcome to the keylime wiki!
 
 # VTPM Design
 
-VTPM Design
+[vTPM Design](https://github.com/keylime/keylime/wiki/VTPM-Design)
 
 # Tutorials / How too's
 
