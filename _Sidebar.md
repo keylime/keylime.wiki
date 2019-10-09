@@ -1,0 +1,1 @@
+https://github.com/keylime/keylime/wiki/VTPM-Design
