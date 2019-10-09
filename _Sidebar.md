@@ -1,1 +1,1 @@
-[VTPM-Design](https://github.com/keylime/keylime/wiki/VTPM-Design)
+[vTPM-Design](https://github.com/keylime/keylime/wiki/VTPM-Design)
