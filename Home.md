@@ -1,6 +1,6 @@
 Welcome to the keylime wiki!
 
-# VTPM Design
+# vTPM Design
 
 [vTPM Design](https://github.com/keylime/keylime/wiki/VTPM-Design)
 
