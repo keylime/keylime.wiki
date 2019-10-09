@@ -6,8 +6,8 @@ Welcome to the keylime wiki!
 
 # Tutorials / How too's
 
-* [Handy Docker Environment for Local testing Development](https://github.com/keylime/python-keylime/wiki/Handy-Docker-Environment-for-Local-testing-Development)
+[Handy Docker Environment for Local testing Development](https://github.com/keylime/python-keylime/wiki/Handy-Docker-Environment-for-Local-testing-Development)
 
-* [IMA Setup steps](https://github.com/keylime/python-keylime/wiki/IMA-Demo-setup-steps)
+[IMA Setup steps](https://github.com/keylime/python-keylime/wiki/IMA-Demo-setup-steps)
 
-* [Human Friendly Logging date format](https://github.com/keylime/python-keylime/wiki/Human-friendly-logging-date-format)
+[Human Friendly Logging date format](https://github.com/keylime/python-keylime/wiki/Human-friendly-logging-date-format)
