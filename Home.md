@@ -1,4 +1,4 @@
-Welcome to the keylime wiki!
+Welcome to the Keylime wiki!
 
 # vTPM Design
 
