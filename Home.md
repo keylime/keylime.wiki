@@ -3,6 +3,7 @@ Welcome to the keylime wiki!
 # vTPM Design
 
 [vTPM Design](https://github.com/keylime/keylime/wiki/VTPM-Design)
+[initial design discussion overview](https://github.com/keylime/keylime/wiki/Initial-vTPM-design-discussion)
 
 # Tutorials / How too's
 
