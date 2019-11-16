@@ -4,7 +4,9 @@ Place holder page for all VTPM architecture / design and engineering tasks.
 
 ## Verifier changes
 
-A provider verifier will be utilised. 
+A new key called "need_prov_quote" is made in the agent dictionary
+
+Invoke_get_prov_quote 
 
 Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/197) - this is to enable verifiers to talk to one another.
 
