@@ -20,7 +20,7 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 
 ## Network Architecture
 
-![alt text](https://imgur.com/a/CsGDktS)
+![alt text](https://i.imgur.com/3ez2wYc.jpg)
 
 ## Registration Process
 
