@@ -12,7 +12,7 @@ Current work in progress patch is [available here](https://github.com/keylime/ke
 
 ## Merkle Tree Quote pooling
 
-We are currently using this Merkle Tree library: https://github.com/vpaliy/merklelib
+We are currently using the [merklelib](https://pypi.org/project/merklelib/) library for implementing the Merkle tree structure. The repo for the library is [here](https://github.com/vpaliy/merklelib).
 
 This library may need to be installed before running Keylime (include in installer.sh?). The library includes functions to initialize a Merkle tree, finding the root of the Merkle tree, and finding a proof (hash pathway) to get from a target leaf that contains a hashed nonce up to the root node. In order to verify that a nonce is in the Merkle tree, we must get a proof using the Merkle tree structure and the nonce. The proof is then used to verify whether or not the nonce is in the Merkle tree. 
 
