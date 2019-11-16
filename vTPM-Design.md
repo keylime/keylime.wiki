@@ -4,9 +4,7 @@ Place holder page for all VTPM architecture / design and engineering tasks.
 
 ## Verifier changes
 
-A new key called "need_prov_quote" is made in the agent dictionary
-
-Invoke_get_prov_quote 
+A new key called "need_provider_quote" is made in the agent dictionary, and this flag is set as True on the tenant side (it is hardcoded for now on the tenant side, so it may be useful to put this in Keylime.conf or somewhere). Upon receiving a POST, the verifier starts its state machine and goes to the GET_QUOTE state to call invoke_get_quote. If need_provider_quote is True, then the invoke_get_quote function will transition the state to a new state called GET_PROVIDER_QUOTE. In this state, the new function invoke_get_prov_quote is called to send a GET request to provider verifier. Currently, we have hardcoded the port and IP of the provider verifier. 
 
 Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/197) - this is to enable verifiers to talk to one another.
 
