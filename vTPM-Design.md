@@ -18,6 +18,8 @@ This library may need to be pip3 installed before running Keylime (include in in
 
 Our plan is to initialize a Merkle tree in the provider verifier, and collect nonces for every GET request from a tenant verifier. When the TPM is ready to use, we then send the Merkle tree root in the GET request to the provider agent/hardware TPM and receive a quote. The quote will then be sent along with the tree back to the tenant verifier. The tenant will need the tree to find if the sent nonce is located within the tree.
 
+One issue that we currently have is that the provider verifier GET request handler will block while waiting for a response.  This block will prevent new nonces from being processed and added to the tree, because they are being processed on the same execution thread as the request handler.  Additionally, if we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward. 
+
 ## Network Architecture
 
 ![alt text](https://i.imgur.com/3ez2wYc.jpg)
