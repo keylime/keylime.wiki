@@ -8,7 +8,7 @@ A new key called "need_provider_quote" is made in the agent dictionary, and this
 
 Because there are possibly two different GET requests that can be handled by the verifier (request from tenant for status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (GET request from tenant) or with "verifier" (GET request from another verifier). If it is labeled "verifier", the provider verifier will send a GET request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
 
-Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/197) - this is to enable verifiers to talk to one another.
+Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/214) - this is to enable verifiers to talk to one another.
 
 ## Merkle Tree Quote pooling
 
