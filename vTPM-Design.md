@@ -16,6 +16,7 @@ This KVM implementation is divided into 3 main tasks:
 3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar 
 
 ***Development Environment***
+
 We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or VirtualBox). These VMs are connected in a NAT network and are assigned IPs. One VM acts as the provider (with a "hardware" TPM) and the other acts as the tenant. For development purposes, we turned TLS off and set require_ek_cert to False. 
 
 ## One tenant verifier requesting a quote from the hardware TPM
@@ -37,6 +38,8 @@ Upon receiving a POST, the verifier starts its state machine and goes to the GET
 Because there are possibly two different GET requests that can be handled by the verifier (request from tenant for the agent's status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (GET request from tenant) or with "verifier" (GET request from another verifier). If it is labeled "verifier", the provider verifier will send a GET request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
 
 ***Agent changes***
+
+None (for now).
 
 ***Open issues and questions***
 
