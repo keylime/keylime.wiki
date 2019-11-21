@@ -1,5 +1,15 @@
 Place holder page for all VTPM architecture / design and engineering tasks.
 
+## Network Architecture
+
+![alt text](https://i.imgur.com/3ez2wYc.jpg)
+
+## One tenant verifier sends a GET request for a quote from the hardware TPM
+
+## Multiple tenant verifiers send GET request for a quote from the hardware TPM
+
+## Registration Process 
+
 ## Agent Changes
 
 ## Verifier changes
@@ -20,9 +30,7 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 
 One issue that we currently have is that the provider verifier GET request handler will block while waiting for a response.  This block will prevent new nonces from being processed and added to the tree, because they are being processed on the same execution thread as the request handler.  Additionally, if we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward. 
 
-## Network Architecture
 
-![alt text](https://i.imgur.com/3ez2wYc.jpg)
 
 ## Registration Process
 
