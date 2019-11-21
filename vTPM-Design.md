@@ -13,7 +13,7 @@ In KVM, the Keylime verifier is unable to use the deepquote function to directly
 This KVM implementation is divided into 3 main tasks:
 1. Develop a communicatation channel to allow one tenant verifier to request a quote from the hardware TPM
 2. Develop a batching data structure to handle multiple tenant verifiers requesting a quote from the hardware TPM
-3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar 
+3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar
 
 ***Development Environment***
 
@@ -86,7 +86,7 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 
 ***Libvert and swtpm_setup***
 
-When a new VM and a vTPM is made for a tenant, libvert and the swtpm_setup script are involved in setting up/creating the vTPM. The swtpm_setup asks for an public EK, which currently Keylime gives randomly. We want to give the public EK of the hardware TPM to the swtpm_setup when it is creating the vTPM. Through this, a "link" is created between the vTPM and hardware TPM. The vTPM's public AIK will be delivered to the provider registrar.
+When a new VM and a vTPM is made for a tenant, we believe libvert and the swtpm_setup script are involved in setting up/creating the vTPM. The swtpm_setup asks for an public EK, which currently Keylime gives randomly. We want to give the public EK of the hardware TPM to the swtpm_setup when it is creating the vTPM. Through this, a "link" is created between the vTPM and hardware TPM. The vTPM's public AIK will be delivered to the provider registrar.
 
 ***Certificate authority***
 
@@ -98,6 +98,7 @@ To send the public EK, we will need a CA to prove ownership of the key.
 * Who controls the CA (Keylime, tenant or provider)?
 * Unsure how giving the public EK when creating the vTPM helps establish a "link" (what is this link?)
 * (Implementation) VirtualBox does not support nested virtualization on Intel processors [link](https://docs.oracle.com/cd/E97728_01/F12470/html/nested-virt-support.html).  How to set up the investigation environment without a nested VM, or how to set Keylime up in VMWare?
+
 
 ***Next steps***
 
