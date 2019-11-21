@@ -3,9 +3,11 @@ Place holder page for all VTPM architecture / design and engineering tasks.
 ## Network Architecture
 
 ***Purpose***
-In KVM, the Keylime verifier is unable to use the deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made from libvert. Because of this, we need the provider to set up an instance of Keylime so that the tenant verifier is able to get a quote from the hardware TPM. 
+
+In KVM, the Keylime verifier is unable to use the deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made from libvert. Because of this, we need the provider (who is in charge of communicating with the hardware TPM) to set up an instance of Keylime so that the tenant verifier is able to get a quote from the hardware TPM. 
 
 ***System Diagram***
+
 ![alt text](https://i.imgur.com/3ez2wYc.jpg)
 
 This KVM implementation is divided into 3 main tasks:
@@ -15,6 +17,31 @@ This KVM implementation is divided into 3 main tasks:
 
 ## One tenant verifier requesting a quote from the hardware TPM
 
+***Verifier changes***
+
+1. New agent dictionary key: need_provider_quote
+
+This is a flag that is identifies which verifiers need a hardware TPM quote from the provider's Keylime instance. Tenant verifiers who require this quote will have this flag set as True in their agent dictionary.
+
+For now, this is hardcoded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere).
+
+2. New states: GET_PROVIDER_QUOTE and GET_PROVIDER_QUOTE_RETRY, New functions: invoke_get_prov_quote
+
+Upon receiving a POST, the verifier starts its state machine and goes to the GET_QUOTE state to call invoke_get_quote. If need_provider_quote is True, then the invoke_get_quote function will transition the state to a new state called GET_PROVIDER_QUOTE. In this state, the new (but similar) function invoke_get_prov_quote is called to send a GET request to provider verifier. We use the await function so that the tenant verifier must wait (blocked) to get a response back. Currently, we have hardcoded the port and IP of the provider verifier.
+
+3. Additions to GET handler function
+
+Because there are possibly two different GET requests that can be handled by the verifier (request from tenant for the agent's status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (GET request from tenant) or with "verifier" (GET request from another verifier). If it is labeled "verifier", the provider verifier will send a GET request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
+
+***Agent changes***
+
+***Open issues and questions***
+
+***Next steps***
+
+* Figure out a way to set the need_provider_quote flag without hardcoding (instead, use keylime_tenant to do so)
+* Include the provider verifier's port and IP in the POST request from keylime_tenant to the verifier 
+
 ## Multiple tenant verifiers requesting for a quote from the hardware TPM
 
 ## Registration Process 
@@ -23,9 +50,9 @@ This KVM implementation is divided into 3 main tasks:
 
 ## Verifier changes
 
-A new key called "need_provider_quote" is made in the agent dictionary, and this flag is set as True on the tenant side (it is hardcoded for now on the tenant side, so it may be useful to put this in Keylime.conf or somewhere). Upon receiving a POST, the verifier starts its state machine and goes to the GET_QUOTE state to call invoke_get_quote. If need_provider_quote is True, then the invoke_get_quote function will transition the state to a new state called GET_PROVIDER_QUOTE. In this state, the new function invoke_get_prov_quote is called to send a GET request to provider verifier. We use the await function so that the tenant verifier must wait (blocked) to get a response back. Currently, we have hardcoded the port and IP of the provider verifier. 
+  
 
-Because there are possibly two different GET requests that can be handled by the verifier (request from tenant for status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (GET request from tenant) or with "verifier" (GET request from another verifier). If it is labeled "verifier", the provider verifier will send a GET request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
+
 
 Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/214) - this is to enable verifiers to talk to one another.
 
