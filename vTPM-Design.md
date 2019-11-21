@@ -2,11 +2,20 @@ Place holder page for all VTPM architecture / design and engineering tasks.
 
 ## Network Architecture
 
+***Purpose***
+In KVM, the Keylime verifier is unable to use the deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made from libvert. Because of this, we need the provider to set up an instance of Keylime so that the tenant verifier is able to get a quote from the hardware TPM. 
+
+***System Diagram***
 ![alt text](https://i.imgur.com/3ez2wYc.jpg)
 
-## One tenant verifier sends a GET request for a quote from the hardware TPM
+This KVM implementation is divided into 3 main tasks:
+1. Develop a communicatation channel to allow one tenant verifier to request a quote from the hardware TPM
+2. Develop a batching data structure to handle multiple tenant verifiers requesting a quote from the hardware TPM
+3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar 
 
-## Multiple tenant verifiers send GET request for a quote from the hardware TPM
+## One tenant verifier requesting a quote from the hardware TPM
+
+## Multiple tenant verifiers requesting for a quote from the hardware TPM
 
 ## Registration Process 
 
