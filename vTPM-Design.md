@@ -73,6 +73,7 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 * If we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward.
 * Can 2 tenant verifiers send a quote request with the same nonce? 
   * If so, will this matter since the Merkle tree will just prove that this nonce exists in its data structure?
+    * "Technically speaking, if two requesters pick the same nonce for some reason and a valid Merkle tree comes back with that nonce in it, then they should be happy"
 
 ***Next steps***
 
