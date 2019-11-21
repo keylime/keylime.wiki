@@ -27,7 +27,7 @@ We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or
 
 This is a flag that is identifies which verifiers need a hardware TPM quote from the provider's Keylime instance. Tenant verifiers who require this quote will have this flag set as True in their agent dictionary.
 
-For now, this is hardcoded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere).
+For now, this is hardcoded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere.
 
 2. New states: GET_PROVIDER_QUOTE and GET_PROVIDER_QUOTE_RETRY, New functions: invoke_get_prov_quote
 
@@ -51,6 +51,7 @@ None (for now).
 * Figure out a way to set the need_provider_quote flag without hardcoding (instead, use keylime_tenant to do so)
 * Include the provider verifier's port and IP in the POST request from keylime_tenant to the verifier 
 * Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/214) - this is to enable verifiers to talk to one another.
+* Test validity of encrypted quote by checking with a hardcoded public AIK 
 
 ## Multiple tenant verifiers requesting for a quote from the hardware TPM
 
