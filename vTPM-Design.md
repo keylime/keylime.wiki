@@ -41,34 +41,36 @@ Because there are possibly two different GET requests that can be handled by the
 
 * Figure out a way to set the need_provider_quote flag without hardcoding (instead, use keylime_tenant to do so)
 * Include the provider verifier's port and IP in the POST request from keylime_tenant to the verifier 
+* Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/214) - this is to enable verifiers to talk to one another.
 
 ## Multiple tenant verifiers requesting for a quote from the hardware TPM
 
-## Registration Process 
+***Merkle trees (for quote pooling)***
 
-## Agent Changes
+We use Merkle trees as a way to store the nonces (random numbers) that come with a quote request from the verifier. This way, we can batch all requests together so that the hardware TPM only needs to deliver and sign a single quote.
 
-## Verifier changes
-
-  
-
-
-
-Current work in progress patch is [available here](https://github.com/keylime/keylime/pull/214) - this is to enable verifiers to talk to one another.
-
-## Merkle Tree Quote pooling
+(Note that some quote requests ask for different PCRs, but we plan to just use an OR bitwise operation to combine all PCRs needed). 
 
 We are currently using the [merklelib](https://pypi.org/project/merklelib/) library for implementing the Merkle tree structure. The repo for the library is [here](https://github.com/vpaliy/merklelib).
 
-This library may need to be pip3 installed before running Keylime (include in installer.sh?). The library includes functions to initialize a Merkle tree, finding the root of the Merkle tree, and finding a proof (hash pathway) to get from a target leaf that contains a hashed nonce up to the root node. In order to verify that a nonce is in the Merkle tree, we must get a proof using the Merkle tree structure and the nonce. The proof is then used to verify whether or not the nonce is in the Merkle tree. 
+The library includes functions to initialize a Merkle tree, finding the root of the Merkle tree, and finding a proof (hash pathway) to get from a target leaf that contains a hashed nonce up to the root node. In order to verify that a nonce is in the Merkle tree, we must get a proof using the Merkle tree structure and the nonce. The proof is then used to verify whether or not the nonce is in the Merkle tree. 
 
 Our plan is to initialize a Merkle tree in the provider verifier, and collect nonces for every GET request from a tenant verifier. When the TPM is ready to use, we then send the Merkle tree root in the GET request to the provider agent/hardware TPM and receive a quote. The quote will then be sent along with the tree back to the tenant verifier. The tenant will need the tree to find if the sent nonce is located within the tree.
 
-One issue that we currently have is that the provider verifier GET request handler will block while waiting for a response.  This block will prevent new nonces from being processed and added to the tree, because they are being processed on the same execution thread as the request handler.  Additionally, if we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward. 
+***Open issues and questions***
+* This merklelib library may need to be pip3 installed before running Keylime (include in installer.sh?)
+* The provider verifier GET request handler will block while waiting for a response.  This block will prevent new nonces from being processed and added to the tree, because they are being processed on the same execution thread as the request handler.
+* If we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward.
+* Can 2 tenant verifiers send a quote request with the same nonce? 
+  * If so, will this matter since the Merkle tree will just prove that this nonce exists in its data structure?
 
+***Next steps***
+* Investigate ways to resolve blocking issues
+  * Observe how the verifier works concurrently (either using asyncio or multiple processes)
+  * Observe if multiple GET requests can be handled by the agent (if so, we can put the Merkle mechanism there)
+  * Determine if a "mini verifier" is needed to act as a middle man that collects all nonces and sends requests directly to the agent
 
-
-## Registration Process
+## Registration Process 
 
 ## Deployment Methods
 
