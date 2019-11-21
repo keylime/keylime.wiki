@@ -97,10 +97,12 @@ To send the public EK, we will need a CA to prove ownership of the key.
 * Where does the CA belong in the system?
 * Who controls the CA (Keylime, tenant or provider)?
 * Unsure how giving the public EK when creating the vTPM helps establish a "link" (what is this link?)
+* (Implementation) VirtualBox does not support nested virtualization on Intel processors [link](https://docs.oracle.com/cd/E97728_01/F12470/html/nested-virt-support.html).  How to set up the investigation environment without a nested VM, or how to set Keylime up in VMWare?
 
 ***Next steps***
 
 * Figure out if libvert calls swtpm_setup (if not, how to change libvert to do so)
+  * Investigate through nested virtualization: use VirtualBox for initial VM, then libvirt for the nested VM
 
 
 ## Deployment Methods
