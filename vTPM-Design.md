@@ -15,6 +15,9 @@ This KVM implementation is divided into 3 main tasks:
 2. Develop a batching data structure to handle multiple tenant verifiers requesting a quote from the hardware TPM
 3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar 
 
+***Development Environment***
+We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or VirtualBox). These VMs are connected in a NAT network and are assigned IPs. One VM acts as the provider (with a "hardware" TPM) and the other acts as the tenant. For development purposes, we turned TLS off and set require_ek_cert to False. 
+
 ## One tenant verifier requesting a quote from the hardware TPM
 
 ***Verifier changes***
@@ -36,6 +39,8 @@ Because there are possibly two different GET requests that can be handled by the
 ***Agent changes***
 
 ***Open issues and questions***
+
+* Unable to verify this quote from the hardware TPM since the tenant registrar lacks its public AIK (this is done in the registration process)
 
 ***Next steps***
 
@@ -59,18 +64,38 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 
 ***Open issues and questions***
 * This merklelib library may need to be pip3 installed before running Keylime (include in installer.sh?)
-* The provider verifier GET request handler will block while waiting for a response.  This block will prevent new nonces from being processed and added to the tree, because they are being processed on the same execution thread as the request handler.
+* The provider verifier GET request handler will block while waiting for a response.  This block will prevent other GET requests from being handled and new nonces from being processed/added to the tree, because they are being processed on the same execution thread as the request handler.
 * If we were to switch to a multiple execution thread approach in the provider verifier handler, the Merkle tree becomes a critical data section, and mutexes/locks might need to be used.  More research has to be done in this area to determine the path forward.
 * Can 2 tenant verifiers send a quote request with the same nonce? 
   * If so, will this matter since the Merkle tree will just prove that this nonce exists in its data structure?
 
 ***Next steps***
+
 * Investigate ways to resolve blocking issues
   * Observe how the verifier works concurrently (either using asyncio or multiple processes)
   * Observe if multiple GET requests can be handled by the agent (if so, we can put the Merkle mechanism there)
   * Determine if a "mini verifier" is needed to act as a middle man that collects all nonces and sends requests directly to the agent
 
 ## Registration Process 
+
+***Libvert and swtpm_setup***
+
+When a new VM and a vTPM is made for a tenant, libvert and the swtpm_setup script are involved in setting up/creating the vTPM. The swtpm_setup asks for an public EK, which currently Keylime gives randomly. We want to give the public EK of the hardware TPM to the swtpm_setup when it is creating the vTPM. Through this, a "link" is created between the vTPM and hardware TPM. The vTPM's public AIK will be delivered to the provider registrar.
+
+***Certificate authority***
+
+To send the public EK, we will need a CA to prove ownership of the key.
+
+***Open issues and questions***
+
+* Where does the CA belong in the system?
+* Who controls the CA (Keylime, tenant or provider)?
+* Unsure how giving the public EK when creating the vTPM helps establish a "link" (what is this link?)
+
+***Next steps***
+
+* Figure out if libvert calls swtpm_setup (if not, how to change libvert to do so)
+
 
 ## Deployment Methods
 
