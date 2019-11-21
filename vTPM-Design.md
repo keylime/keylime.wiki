@@ -44,6 +44,7 @@ None (for now).
 ***Open issues and questions***
 
 * Unable to verify this quote from the hardware TPM since the tenant registrar lacks its public AIK (this is done in the registration process)
+* IPs, ports, flags are hardcoded for now
 
 ***Next steps***
 
