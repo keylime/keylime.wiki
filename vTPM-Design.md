@@ -21,7 +21,7 @@ We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or
 
 ***Verifier changes***
 
-1. New agent dictionary key: need_provider_quote
+1. New agent dictionary key: `need_provider_quote`
 
 This is a flag that is identifies which verifiers need a hardware TPM quote from the provider's Keylime instance. Tenant verifiers who require this quote will have this flag set as True in their agent dictionary.
 
