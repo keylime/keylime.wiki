@@ -2,7 +2,7 @@
 
 ***Purpose***
 
-With KVM, the Keylime verifier is unable to use a Zen hypervisor type deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made via libvirt. Because of this, we need the provider (who is in charge of communicating with the hardware TPM) to set up an instance of Keylime so that a tenant verifier is able to request a quote from the hardware TPM using the provider verifier as a proxy.
+With KVM, the Keylime verifier is unable to use a Xen hypervisor type deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made via libvirt. Because of this, we need the provider (who is in charge of communicating with the hardware TPM) to set up an instance of Keylime so that a tenant verifier is able to request a quote from the hardware TPM using the provider verifier as a proxy.
 
 ***System Diagram***
 
