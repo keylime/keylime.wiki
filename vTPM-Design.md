@@ -15,7 +15,7 @@ This KVM implementation is divided into 3 main tasks:
 
 ***Development Environment***
 
-We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or VirtualBox). These VMs are connected in a NAT network and are assigned IPs. One VM acts as the provider (with a "hardware" TPM) and the other acts as the tenant. For development purposes, we turned TLS off and set require_ek_cert to False. 
+We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or VirtualBox). These VMs are connected in a NAT network and are assigned IPs. One VM acts as the provider (with a "hardware" TPM) and the other acts as the tenant. For development purposes, we turned TLS off and set `require_ek_cert` to `False`. 
 
 ## One tenant verifier requesting a quote from the hardware TPM
 
