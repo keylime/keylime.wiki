@@ -1,17 +1,15 @@
-Place holder page for all VTPM architecture / design and engineering tasks.
-
 ## Network Architecture
 
 ***Purpose***
 
-In KVM, the Keylime verifier is unable to use the deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made from libvert. Because of this, we need the provider (who is in charge of communicating with the hardware TPM) to set up an instance of Keylime so that the tenant verifier is able to get a quote from the hardware TPM. 
+In KVM, the Keylime verifier is unable to use the deepquote function to directly communicate with the hardware TPM underneath the virtual TPM made from libvirt. Because of this, we need the provider (who is in charge of communicating with the hardware TPM) to set up an instance of Keylime so that the tenant verifier is able to get a quote from the hardware TPM. 
 
 ***System Diagram***
 
 ![alt text](https://i.imgur.com/3ez2wYc.jpg)
 
 This KVM implementation is divided into 3 main tasks:
-1. Develop a communicatation channel to allow one tenant verifier to request a quote from the hardware TPM
+1. Develop a communication channel to allow one tenant verifier to request a quote from the hardware TPM
 2. Develop a batching data structure to handle multiple tenant verifiers requesting a quote from the hardware TPM
 3. Brainstorm/design/develop a registration process so the public AIK of the hardware TPM is registered/stored in the tenant registrar
 
@@ -27,7 +25,7 @@ We are currently using two Fedora 30 VMs (launched either via Vagrant/Ansible or
 
 This is a flag that is identifies which verifiers need a hardware TPM quote from the provider's Keylime instance. Tenant verifiers who require this quote will have this flag set as True in their agent dictionary.
 
-For now, this is hardcoded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere.
+For now, this is hard coded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere.
 
 2. New states: GET_PROVIDER_QUOTE and GET_PROVIDER_QUOTE_RETRY, New functions: invoke_get_prov_quote
 
@@ -84,9 +82,9 @@ Our plan is to initialize a Merkle tree in the provider verifier, and collect no
 
 ## Registration Process 
 
-***Libvert and swtpm_setup***
+***Libvirt and swtpm_setup***
 
-When a new VM and a vTPM is made for a tenant, we believe libvert and the swtpm_setup script are involved in setting up/creating the vTPM. The swtpm_setup asks for an public EK, which currently Keylime gives randomly. We want to give the public EK of the hardware TPM to the swtpm_setup when it is creating the vTPM. Through this, a "link" is created between the vTPM and hardware TPM. The vTPM's public AIK will be delivered to the provider registrar.
+When a new VM and a vTPM is made for a tenant, we believe libvirt and the swtpm_setup script are involved in setting up/creating the vTPM. The swtpm_setup asks for an public EK, which currently Keylime gives randomly. We want to give the public EK of the hardware TPM to the swtpm_setup when it is creating the vTPM. Through this, a "link" is created between the vTPM and hardware TPM. The vTPM's public AIK will be delivered to the provider registrar.
 
 ***Certificate authority***
 
@@ -103,7 +101,7 @@ To send the public EK, we will need a CA to prove ownership of the key.
 
 ***Next steps***
 
-* Figure out if libvert calls swtpm_setup (if not, how to change libvert to do so)
+* Figure out if libvirt calls swtpm_setup (if not, how to change libvirt to do so)
   * Investigate through nested virtualization: use VirtualBox for initial VM, then libvirt for the nested VM
   * When calling the vtpm_testing_setup script to create a nested VM, the swtpm-localca directory is created in /var/lib. This directory contains cert and private key files for the vTPM on the nested VM
 
