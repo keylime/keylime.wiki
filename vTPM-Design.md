@@ -27,13 +27,13 @@ This is a flag that is identifies which verifiers need a hardware TPM quote from
 
 For now, this is hard coded as True on the tenant side, so it may be useful to put this in Keylime.conf or somewhere.
 
-2. New states: GET_PROVIDER_QUOTE and GET_PROVIDER_QUOTE_RETRY, New functions: invoke_get_prov_quote
+2. New states: `GET_PROVIDER_QUOTE` and `GET_PROVIDER_QUOTE_RETRY`, New functions: `invoke_get_prov_quote`
 
-Upon receiving a POST, the verifier starts its state machine and goes to the GET_QUOTE state to call invoke_get_quote. If need_provider_quote is True, then the invoke_get_quote function will transition the state to a new state called GET_PROVIDER_QUOTE. In this state, the new (but similar) function invoke_get_prov_quote is called to send a GET request to provider verifier. We use the await function so that the tenant verifier must wait (blocked) to get a response back. Currently, we have hardcoded the port and IP of the provider verifier.
+Upon receiving a `POST`, the verifier starts its state machine and goes to the `GET_QUOTE` state to call `invoke_get_quote`. If `need_provider_quote` is `True`, then the `invoke_get_quote` function will transition the state to a new state called `GET_PROVIDER_QUOTE`. In this state, the new (but similar) function `invoke_get_prov_quote` is called to send a `GET` request to provider verifier. We use the await function so that the tenant verifier must wait (blocked) to get a response back. Currently, we have hardcoded the port and IP of the provider verifier.
 
-3. Additions to GET handler function
+3. Additions to `GET` handler function
 
-Because there are possibly two different GET requests that can be handled by the verifier (request from tenant for the agent's status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (GET request from tenant) or with "verifier" (GET request from another verifier). If it is labeled "verifier", the provider verifier will send a GET request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
+Because there are possibly two different `GET` requests that can be handled by the verifier (request from tenant for the agent's status, and request from another verifier for quote), we set an if statement in the get handler function see if the REST params are labeled with "agents" (`GET` request from tenant) or with "verifier" (`GET` request from another verifier). If it is labeled "verifier", the provider verifier will send a `GET` request to the agent/hardware TPM and wait (blocked via await) to get a response back. Once a response is received, it relays the body/contents back to the tenant verifier.
 
 ***Agent changes***
 
