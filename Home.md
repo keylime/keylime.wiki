@@ -13,3 +13,5 @@ Welcome to the keylime wiki!
 [IMA Setup steps](https://github.com/keylime/python-keylime/wiki/IMA-Demo-setup-steps)
 
 [Human Friendly Logging date format](https://github.com/keylime/python-keylime/wiki/Human-friendly-logging-date-format)
+
+[PCR Extend as a shell function](https://github.com/keylime/keylime/wiki/Pcr-extend-shell-function)
